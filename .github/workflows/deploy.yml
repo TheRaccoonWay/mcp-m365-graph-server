@@ -51,9 +51,7 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
-  # TODO (Produktion): Deploy-Job aktivieren sobald Michael die App Registration
-  # 'oskar-github-actions-deploy' als Contributor auf rg-oskar-mcp-env hinzugefügt hat.
-  # Dann auch die App Registration von DEV-Tenant in den in2success Tenant umziehen.
+  # Optionaler Deploy-Job: braucht eine App Registration mit Contributor-Recht auf der Resource Group.
   # Benötigte GitHub Secrets: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
   #
   # deploy:

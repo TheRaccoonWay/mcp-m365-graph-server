@@ -54,7 +54,7 @@ Das GHCR Package unter meinem Account ist privat — ihr könnt es nicht direkt 
 
 Die vollständige Schritt-für-Schritt Anleitung gibt es hier:
 
-📄 **[Setup Guide](docs/oskar-m365-mcp-server.md)**
+📄 **[Setup Guide](https://the-raccoon-way.de/posts/m365-mcp-server-oauth/)**
 
 Der Guide erklärt die richtige Reihenfolge, warum Dynamic Client Registration (PKCE) nicht funktioniert, was es mit dem Classic PAT auf sich hat — und welche Stolpersteine auf dem Weg lauern.
 

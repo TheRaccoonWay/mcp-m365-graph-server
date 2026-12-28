@@ -2,9 +2,9 @@
 
 Ein MCP Server für Microsoft 365 — läuft in Azure Container Apps, authentifiziert sich per Managed Identity gegen die Graph API und spricht per OAuth mit Copilot Studio.
 
-29 Tools für Teams, SharePoint, Planner, Outlook, Kalender und Dateien. Kein Secret für die Graph API. Kein manuelles Token-Rotieren. Fertig schlägt perfekt.
+26 Tools für Gruppen, Teams, Planner und SharePoint. Kein Secret für die Graph API. Kein manuelles Token-Rotieren. Fertig schlägt perfekt.
 
-> Dieser Server ist Teil von **Oskar**, dem KI-Agenten hinter [The Raccoon Way](https://the-raccoon-way.de). Wie er entstanden ist und warum bestimmte Entscheidungen so getroffen wurden — das steht im dazugehörigen [Blogartikel](https://the-raccoon-way.de/posts/m365-mcp-server/).
+> Dieser Server ist Teil von **Oskar**, dem KI-Agenten hinter [The Raccoon Way](https://the-raccoon-way.de). Wie er entstanden ist und warum bestimmte Entscheidungen so getroffen wurden — das steht im dazugehörigen [Blogartikel](https://the-raccoon-way.de/posts/m365-mcp-server-oauth/).
 
 Dieser Code ist im Rahmen von [The Raccoon Way](https://the-raccoon-way.de) entstanden — teils vibe-coded mit KI-Unterstützung, vollständig getestet und in Produktion im Einsatz.
 
@@ -21,7 +21,7 @@ Azure Container App (dieser Server)
     │  System-assigned Managed Identity
     ▼
 Microsoft Graph API
-    │  Teams · SharePoint · Planner · Outlook · Kalender · Dateien
+    │  Gruppen · Teams · Planner · SharePoint
     ▼
 Euer M365 Tenant
 ```
@@ -50,7 +50,7 @@ Euer M365 Tenant
 
 **Wichtig: Erst forken, dann loslegen.**
 
-Das GHCR Package unter meinem Account ist privat — ihr könnt es nicht direkt ziehen. Stattdessen: Repo forken, einmal auf `main` pushen, GitHub Actions baut euer eigenes Image automatisch. Vorher unter **Settings → Actions → General → Workflow permissions** auf **Read and write permissions** stellen.
+Das GHCR Package dieses Repos ist privat — ihr könnt es nicht direkt ziehen. Stattdessen: Repo forken, einmal auf `main` pushen, GitHub Actions baut euer eigenes Image automatisch. Vorher unter **Settings → Actions → General → Workflow permissions** auf **Read and write permissions** stellen.
 
 Die vollständige Schritt-für-Schritt Anleitung gibt es hier:
 
@@ -62,25 +62,19 @@ Der Guide erklärt die richtige Reihenfolge, warum Dynamic Client Registration (
 
 ## Tools
 
-Der Server stellt 29 Tools bereit:
+Der Server stellt 26 Tools bereit:
 
-**Teams & Gruppen**
-`create_m365_group` · `upgrade_to_team` · `add_team_member` · `create_channel` · `list_teams` · `get_team` · `list_team_members` · `list_channels`
+**Gruppen & Personen**
+`get_m365_groups` · `create_m365_group` · `get_group_owners` · `add_group_owner` · `add_group_member` · `get_group_site` · `find_user`
 
-**SharePoint**
-`create_sharepoint_site` · `get_sharepoint_site` · `list_sharepoint_sites` · `create_sharepoint_list` · `create_sharepoint_page`
+**Teams**
+`upgrade_to_team` · `get_teams_list` · `get_team_channels` · `create_team_channel` · `get_team_members` · `add_team_member` · `create_teams_chat` · `send_teams_chat_message`
 
 **Planner**
-`create_planner_plan` · `create_planner_bucket` · `create_planner_task` · `list_planner_plans` · `list_planner_tasks`
+`get_planner_plans` · `create_planner_plan` · `create_planner_bucket` · `get_planner_tasks` · `create_planner_task` · `update_planner_task`
 
-**Outlook & Kalender**
-`send_email` · `list_emails` · `get_email` · `create_calendar_event` · `list_calendar_events`
-
-**Dateien**
-`list_files` · `get_file` · `create_folder` · `upload_file`
-
-**Benutzer**
-`list_users` · `get_user`
+**SharePoint**
+`get_sharepoint_sites` · `get_sharepoint_lists` · `create_sharepoint_list` · `get_sharepoint_list_items` · `create_sharepoint_list_item`
 
 > OneNote ist bewusst nicht enthalten — die Graph API Endpoints für OneNote funktionieren im Application-Context (Managed Identity) nicht.
 
@@ -94,13 +88,10 @@ app/
 ├── auth.py              # Managed Identity Token für Graph API
 ├── oauth_middleware.py  # Entra ID Token-Validierung eingehender Requests
 └── tools/
-    ├── groups.py        # M365 Gruppen & Teams
-    ├── sharepoint.py    # SharePoint Sites & Listen
+    ├── groups.py        # M365 Gruppen & Personen
+    ├── teams.py         # Teams, Channels, Chats
     ├── planner.py       # Planner Plans, Buckets, Tasks
-    ├── mail.py          # Outlook Mail
-    ├── calendar.py      # Kalender
-    ├── files.py         # OneDrive / SharePoint Dateien
-    └── users.py         # Benutzer
+    └── sharepoint.py    # SharePoint Sites & Listen
 ```
 
 ---
